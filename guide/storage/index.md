@@ -38,16 +38,22 @@ Cloudflare R2 requires **FluentCart Pro**. Without Pro, the R2 row shows an **Up
 
 [Read the full Cloudflare R2 setup guide →](/guide/storage/cloudflare-r2)
 
+### S3-Compatible Storage
+
+Many cloud storage services speak the same API as Amazon S3, such as DigitalOcean Spaces, Wasabi, Backblaze B2 and MinIO. Click **Add provider** on the **Storage Providers** screen to connect one of them by its endpoint and access key. You can add as many as you need. This needs **FluentCart Pro**, and it does not work with Google Drive, Dropbox, OneDrive or FTP.
+
+[Read the full S3-compatible storage guide →](/guide/storage/s3-compatible)
+
 ## Provider List, Enable / Disable, and Edit
 
 On the **Storage Providers** screen, each provider shows an **Active** or **Inactive** badge. **Local** has an on/off toggle right in the list.
 
-Click **Amazon S3** or **Cloudflare R2** (or its **Manage** button) to open its settings page. There you'll find these controls:
+Click **Amazon S3**, **Cloudflare R2** or an S3-compatible provider (or its **Manage** button) to open its settings page. There you'll find these controls:
 
 * **Active** toggle: turn the provider on or off without losing its configuration.
 * **Check again**: re-verify the connection.
 * **Edit Config**: change credentials or bucket.
-* **Reset**: clear all settings after confirmation.
+* **Reset**: clear all settings after confirmation. An S3-compatible provider has **Delete** instead, which removes the provider.
 
 More than one provider can be active at the same time. When you add a downloadable file, the **Storage Providers** dialog shows a tab for each active provider, so you choose where each file goes.
 

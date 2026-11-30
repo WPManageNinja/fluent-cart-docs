@@ -5,6 +5,12 @@ This file is the bridge between the changelog the user pastes and the doc edits 
 
 ---
 
+## Nov 30, 2026 Pro: S3-compatible storage providers
+- **Source:** Pro `feat/s3-compatible-storage-buckets` @ `0721c347` (`app/Modules/StorageDrivers/S3Compatible/`, `app/Services/FileSystem/Drivers/S3Compatible/`, `resources/storage/S3Compatible*.vue`); core storage header hook from `680b807761`.
+- **Created:** `storage/s3-compatible.md` (URL is linked from the plugin UI; do not rename). Sidebar entry after Cloudflare R2; featured image generated.
+- **Updated:** `storage/index.md`, `settings-configuration/storage-settings.md`, `product-types-creation/creating-digital-products.md`.
+- **Screenshots:** `images/storage/s3-compatible/` (6), taken on wp.test with the docs harness (`shotRaw`) and converted with cwebp q82; nothing saved. Endpoint formats for IDrive e2, Linode, Scaleway, Hetzner not listed in the table (described as "shown in the dashboard").
+
 ## 2.3.3 (Nov 20, 2026) docs sync
 - Added `guide/changelog.md` entry v2.3.3 (core + Pro, approved bullets verbatim in meaning; e-invoice fix marked Pro only).
 - `configuring-email-notification.md`: four new Subscription Actions emails (payment method changed customer/admin, plan changed customer/admin; defaults from core `EmailNotifications.php`: customer on, admin off).

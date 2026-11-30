@@ -249,7 +249,7 @@ The **Add Downloadable Asset(s)** modal opens with the following options:
 
 **Storage Providers modal**
 
-The **Storage Providers** modal is where you manage and select the file to attach. The left panel lists your configured providers: **Local** (your WordPress server), [Amazon S3](/guide/storage/aws-s3) once you've connected it, and [Cloudflare R2](/guide/storage/cloudflare-r2) (FluentCart Pro). Select a provider to load its contents on the right.
+The **Storage Providers** modal is where you manage and select the file to attach. The left panel lists your configured providers: **Local** (your WordPress server), [Amazon S3](/guide/storage/aws-s3) once you've connected it, [Cloudflare R2](/guide/storage/cloudflare-r2) (FluentCart Pro), and any [S3-compatible provider](/guide/storage/s3-compatible) you have added (FluentCart Pro). Select a provider to load its contents on the right.
 
 Each provider offers two tabs:
 
