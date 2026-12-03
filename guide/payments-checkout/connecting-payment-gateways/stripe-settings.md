@@ -105,6 +105,21 @@ Your store is now configured to securely accept payments through Stripe.
 > [!Note]
 > You can also connect your Stripe account by adding your API keys directly to your site's `wp-config.php` file for more secure setup. For detailed instructions on this advanced method, please see our guide on [**Configuring Stripe via wp-config.php**](/guide/payments-checkout/connecting-payment-gateways/configure-stripe-via-wpconfig).
 
+## Selling Digital Products with Stripe Managed Payments
+
+If you also enable the [Stripe Managed Payments](/guide/payments-checkout/connecting-payment-gateways/stripe-managed-payments-settings) add-on, Stripe sells your digital products as merchant of record. The two payment methods split your carts:
+
+* **Every item is digital and the cart has no shipping:** Managed Payments shows (customers see it as **Stripe Checkout**), and the standard Stripe card form and saved cards are hidden.
+* **The cart has a physical or service item, or charges shipping:** Standard Stripe shows as usual, and Managed Payments is hidden.
+
+Managed Payments uses its own API keys and webhook, so your standard Stripe connection stays as it is.
+
+## Switching Away from Stripe on a Retried Order
+
+When a customer goes back to a pending order and picks a different payment method, FluentCart first cancels the earlier Stripe card payment, so it cannot be charged later. If that payment is still processing, the customer sees **Your previous payment attempt is still being processed. Please wait a moment before trying again — do not resubmit.** and can try again shortly.
+
+If the Stripe secret key for that mode was removed, or the store is now connected to a different Stripe account, FluentCart cannot cancel the earlier payment. It lets the customer switch anyway and adds a warning to the order's activity log. If that earlier payment is ever charged, refund it in the Stripe Dashboard.
+
 ## Letting Customers Save Their Card
 
 Stripe is one of the two gateways, with PayPal, behind the **Saved Payment Methods** feature in **FluentCart Pro**, which lets logged-in customers keep a card on file and pay with it in a single step next time.
@@ -112,3 +127,5 @@ Stripe is one of the two gateways, with PayPal, behind the **Saved Payment Metho
 Your store never stores the card itself. Stripe keeps it and returns a token, which is charged only for an order the customer places or a subscription they already signed up for. At checkout, customers tick **Save this card for faster checkout next time** to opt in. The box is unticked unless you turn on **Pre-select it at checkout**. Customers can remove a saved card whenever they want.
 
 The feature is off until you tick **Enable saved payment methods** in [Cart & Checkout Settings](/guide/settings-configuration/cart-checkout-settings). Once it is on, the card a customer marks as their default is also used for their subscription renewals, so updating it in one place keeps their recurring payments running.
+
+Saved cards are hidden on carts where [Stripe Managed Payments](/guide/payments-checkout/connecting-payment-gateways/stripe-managed-payments-settings) is offered, so digital sales go through the merchant of record.

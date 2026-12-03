@@ -27,6 +27,7 @@ The available gateways are grouped by what you need to use them:
  * **[Flutterwave](/guide/payments-checkout/connecting-payment-gateways/flutterwave-settings):** Accepts payments globally with a strong focus on African markets, including cards, bank transfers, and mobile money.
  * **[Mercado Pago](/guide/payments-checkout/connecting-payment-gateways/mercado-pago-settings):** A leading payment platform for Latin America, supporting cards, Pix, Boleto, OXXO, and bank transfers.
  * **[SSLCommerz](/guide/payments-checkout/connecting-payment-gateways/sslcommerz-settings):** Accepts payments via cards, mobile banking, and internet banking.
+ * **[Stripe Managed Payments](/guide/payments-checkout/connecting-payment-gateways/stripe-managed-payments-settings):** Sells digital products with Stripe as merchant of record, so Stripe collects and pays the tax and handles disputes.
 
 **Add-ons that require FluentCart Pro:**
 
