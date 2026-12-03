@@ -44,4 +44,6 @@ The calculation follows these general steps:
 
 6.  **Final Shipping Cost**: The `Base Method Cost` (from step 3) is then added to the `Aggregated Class Cost` (from step 5) to determine the final shipping price for that particular method.
 
+The customer then picks one of these options under **Shipping Options**. An order that needs shipping can't be placed without one: **Place Order** stays on hold until a method is chosen. If the customer uses a payment button such as PayPal instead, the reason appears under **Shipping Options**.
+
 By understanding these calculation types, you can fine-tune your shipping strategy to accurately reflect the costs of delivering diverse products to your customers.

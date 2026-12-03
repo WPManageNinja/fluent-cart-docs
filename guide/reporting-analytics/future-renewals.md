@@ -23,7 +23,7 @@ The cards at the top of the page summarize the horizon you picked. Hover over th
 * **Ideal Renewals (100%):** Every renewal due in the horizon, if every customer renews. Canceled subscriptions are not included. The line under it shows how many renewals are due.
 * **Projected Renewals:** The ideal amount at the renewal rates you set below. The line under it shows the projection as a share of the ideal amount.
 * **Projected Shortfall:** The ideal amount less the projected one: what you are not expected to collect at these rates, and the room a win-back or dunning effort has.
-* **Won't Renew:** Canceled subscriptions still in their paid term that end inside the horizon: the renewals they would have paid, unless the customer comes back.
+* **Won't Renew:** Canceled subscriptions still in their paid term, and active subscriptions set to cancel at the end of the current period, that end inside the horizon: the renewals they would have paid, unless the customer comes back.
 * **At Risk Now:** Renewals already due and not paid, either retrying payment (failing or past due) or overdue. They are not in the forecast, but they may still come in. The line under it splits them into retrying and overdue.
 
 ## Renewal Rate Assumptions

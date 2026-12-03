@@ -6,6 +6,10 @@ The Checkout Fields screen in **FluentCart** allows you to customize the form cu
 
 Go to your **WordPress dashboard**, then go to **FluentCart > Settings**, open **Store Settings** in the settings menu and select **Checkout Fields**.
 
+::: info
+This page needs the **Sensitive Settings** permission. The **Manager** role doesn't include it, so managers don't see Checkout Fields in the menu or in admin search. See [Roles and Permissions](/guide/settings-configuration/roles-permissions/).
+:::
+
 ## Configuration Options
 
 The fields are grouped into **Basic Info**, **Business Details**, **Billing Address**, **Shipping Address** and **Agree Terms**, allowing you to control which fields appear during the checkout process.

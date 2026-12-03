@@ -27,7 +27,7 @@ The **Right now** cards describe your subscriptions as they stand today. They ar
 * **Uplift When Discounts Renew:** What MRR gains when those discounted first cycles renew at their full price.
 * **Free Trials:** The number of subscriptions in a free trial. They are not in MRR, and the tooltip shows their MRR after the trial.
 * **MRR at Risk:** The MRR of subscriptions whose renewal payment failed. It is not in MRR.
-* **Canceled, Ends Soon:** The MRR of canceled subscriptions still in their paid term. It stays in MRR until the term ends, then leaves unless the customer comes back.
+* **Canceled, Ends Soon:** The MRR of canceled subscriptions still in their paid term, and of active subscriptions whose cancellation is scheduled for the end of the current period. It stays in MRR until the term ends, then leaves unless the customer comes back.
 * **Paused MRR:** The MRR of paused subscriptions. It is not in MRR.
 
   ![Screenshot of the Right now subscription health cards](/images/reporting-analytics/subscription/subscriptions-right-now.webp)

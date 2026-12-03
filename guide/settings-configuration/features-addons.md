@@ -91,6 +91,10 @@ The same **Recommended for your store** card also appears in the sidebar of the 
 
 Below the core feature toggles, the **Features & addon** page also has a **Plugin Addons** section. It lists addons such as **Elementor Blocks**, **FluentCart Bricks Blocks**, **FluentCart Divi Modules**, **Fluent PDF**, **FluentCart Migrator**, **FluentCart Customer Rights**, and **Address Autofill for FluentCart**. You don't need to download a ZIP file, upload it through the WordPress plugin uploader, and then activate it. The whole flow takes a single click.
 
+::: info
+Payment gateway add-ons, such as [Stripe Managed Payments](/guide/payments-checkout/connecting-payment-gateways/stripe-managed-payments-settings), Paystack, Mercado Pago, Square and SSLCommerz, are not listed here. Install and activate them from **Settings > Payment Settings**, where each one has its own **Install & Activate** button.
+:::
+
 ### Prerequisites
 
 Before you use the one-click installer, make sure:
