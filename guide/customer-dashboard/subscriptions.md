@@ -64,7 +64,7 @@ Depending on your plan and its status, you may also see these actions:
 * **Renew Subscription Plan** or **Reactivate Subscription Plan:** If the subscription has expired or stopped, this button lets you restart it.
 * **Subscription options:** This menu offers **Pause Subscription**, **Resume Subscription**, and **Cancel Subscription** when they apply.
     * **Pause:** Store-billed plans can be paused only while they are **Active** or **Trialing** with nothing overdue. Gateway-billed plans can be paused only when the payment gateway supports pausing.
-    * **Cancel:** Not offered on installment plans. Cancelling asks you to confirm, and your access stays active until the current billing cycle ends.
+    * **Cancel:** Not offered on installment plans. Cancelling asks you to confirm, and your access stays active until the current billing cycle ends. With some payment gateways the subscription stays **Active** until then and shows **Cancels on** with the end date. **Cancel Subscription** is then no longer offered.
 
 #### Related Transactions
 

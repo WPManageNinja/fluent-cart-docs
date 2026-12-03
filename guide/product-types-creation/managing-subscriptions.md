@@ -79,7 +79,7 @@ Every subscription carries a badge next to the **Subscription Details** heading 
 * **Pause Subscription:** Temporarily halts billing while keeping the subscription intact. On a store-billed subscription you can pause only while it is **Active** or **Trialing** and its next billing date is still in the future. A **Past Due** subscription can't be paused, so its open invoice stays payable. On a gateway-billed subscription, the item appears only if that gateway supports pausing.
 * **Resume Subscription:** Restarts billing on a paused subscription. A store-billed subscription comes back as **Active** if its next billing date is still ahead, or as **Past Due** if that date has already passed.
 * **Reactivate Subscription:** Brings a cancelled, expired, or past due store-billed subscription back to life. It requires FluentCart Pro and isn't shown for gateway-billed subscriptions. Those are reactivated by the customer, who goes through checkout again from their dashboard or the link in the cancellation email.
-* **Cancel Subscription:** Ends the subscription. The customer receives a cancellation email that includes their access end date.
+* **Cancel Subscription:** Ends the subscription. The customer receives a cancellation email that includes their access end date. It isn't offered once a cancellation is already scheduled (see [When a Cancellation Is Scheduled](#when-a-cancellation-is-scheduled)).
 * **Send Renewal Reminder:** Emails the customer a reminder about their upcoming renewal. On a subscription that is still in a real free trial, the item reads **Send Trial End Reminder** instead. It only appears when reminders are turned on under [Reminders](/guide/settings-configuration/email-configuration/reminders) and the matching reminder email is enabled.
 * **Create Renewal Now:** Generates the next renewal order ahead of schedule and emails it to the customer with a **Pay Now** link. On a subscription that charges saved payment methods automatically, this item instead reads **Charge Next Renewal Now** and creates the renewal *and* charges it in one step.
 * **Skip Next Period:** Pushes the next billing date forward by one full cycle without charging the customer. FluentCart records who skipped it and shows "Billing resumes on the date shown" on the subscription.
@@ -135,6 +135,15 @@ To keep recurring billing predictable, FluentCart enforces three rules at the ca
 * **No mixing with one-time products.** A subscription can't share a cart with one-time items, and vice versa. The same "Subscription items can't be combined…" message blocks the conflicting addition.
 
 These rules run automatically — there is nothing for you to configure. Customers who need to buy a subscription **and** a one-time product simply place two separate orders.
+
+### When a Cancellation Is Scheduled
+
+Some payment gateways, such as [Stripe Managed Payments](/guide/payments-checkout/connecting-payment-gateways/stripe-managed-payments-settings), cancel a subscription at the end of the paid period instead of at once. Until that date:
+
+* The subscription stays **Active** (or **Trialing**). The details page shows a **Cancels on** row with the end date instead of the next renewal, and a **Cancels** tag next to the status in the header.
+* **Cancel Subscription** is no longer offered, because the cancellation is already set.
+* Renewal reminder emails stop. The cancellation email is sent when the subscription actually ends.
+* Reports count it as ending: under **Canceled, Ends Soon** in the [subscription report](/guide/reporting-analytics/subscription-report), and as **Won't Renew** in [Future Renewals](/guide/reporting-analytics/future-renewals).
 
 ### Reactivating a Cancelled Subscription
 

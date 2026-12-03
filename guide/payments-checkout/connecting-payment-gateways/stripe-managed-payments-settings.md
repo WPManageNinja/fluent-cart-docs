@@ -1,6 +1,6 @@
 # Stripe Managed Payments Settings
 
-<!-- Settings fields, webhook events, availability rules and limits checked against the add-on (develop @ 643efa1, v1.0.0). Order, subscription, customer-portal and Pro-table behavior come from the product team's draft and need a real Stripe Managed Payments account to verify and screenshot. -->
+<!-- Checked against the 2.3.4 release builds (core, Pro) and add-on 1.0.0 (develop @ 46d9df1), Dec 3 2026: settings, install card, eligibility, emails, limits, refunds, Pro table. Not yet seen live (needs a Stripe account with Managed Payments active): Stripe-hosted checkout, order/subscription screens, customer portal card update. -->
 
 **Stripe Managed Payments** lets you sell digital products and subscriptions with Stripe as the **merchant of record**. Stripe collects the payment, calculates and pays the sales tax, VAT or GST, and handles payment support and disputes. You keep selling physical products through your other payment methods.
 
@@ -20,15 +20,6 @@ FluentCart decides at checkout which payment methods to show. Managed Payments s
 | Managed Payments enabled, standard Stripe not used | Managed Payments, PayPal and your other methods. | PayPal and your other methods. |
 
 A cart counts as digital when every item's product type is digital. A cart with one physical or service item counts as physical. A cart that charges shipping cannot use Managed Payments either.
-
-## Before You Start
-
-* **FluentCart 2.3.4 or newer** and **WordPress 6.7 or newer.**
-* **An HTTPS site that Stripe can reach**, so payment updates arrive through the webhook.
-* **A Stripe account where Managed Payments is ready to use.** See [Step 1](#step-1-get-your-stripe-account-ready).
-* **Digital products only:** software, downloads, SaaS and other automated online services.
-
-Stripe charges a Managed Payments fee on top of its normal payment fees. Stripe lists it as 3.5% per successful transaction on [stripe.com/managed-payments](https://stripe.com/managed-payments).
 
 ## Step 1: Get Your Stripe Account Ready
 
@@ -66,14 +57,20 @@ One product is enough. You do not need to add your whole catalog to Stripe. Flue
 Stripe does not say whether test mode needs its own activation. Make a test purchase in test mode before you go live.
 :::
 
-## Step 2: Open the Payment Method in FluentCart
+## Step 2: Install the Add-on and Open Its Settings
 
 1. From your WordPress dashboard, navigate to **FluentCart > Settings** (shown as **FluentCart Pro** if you have Pro active).
 2. Click on the **Payment Settings** tab.
 3. Locate **Stripe Managed Payments** in the list and click **Manage**.
-4. If the add-on is not installed yet, click **Install & Activate** (with Pro) or **Download** (without Pro) and install it under **Plugins > Add New**.
+4. If the add-on is not active yet, the page shows an install card instead of the settings. Its status line tells you what to do:
+    * **Not Installed** with FluentCart Pro: click **Install & Activate**. FluentCart downloads the add-on, activates it and reloads the page. If it can't, you see **Failed to install addon**, and the button changes to **Install Addon** so you can try again.
+    * **Not Installed** without Pro: click **Download**. It opens the [FluentCart add-ons page](https://fluentcart.com/fluentcart-addons/). Download the zip there, then upload it under **Plugins > Add New > Upload Plugin** and activate it.
+    * **Installed - Not Active:** click **Activate Addon**.
 
-<!-- TODO(screenshot): re-shoot after core 3436bb6d11 (Managed Payments badge replaces the Stripe wordmark in this list). Plan: scripts/screenshots/plans/stripe-managed-payments.json, --only=managed-payments-in-payment-list -->
+![Screenshot of the Stripe Managed Payments install card with the Not Installed status and the Install & Activate button](/images/payments-checkout/stripe-managed-payments/managed-payments-install-card.webp)
+
+Once the add-on is active, **Stripe Managed Payments** shows in the payment list with a **MOR** badge and its own **Manage** button.
+
 ![Screenshot of Stripe Managed Payments in the FluentCart payment methods list with its Manage button](/images/payments-checkout/stripe-managed-payments/managed-payments-in-payment-list.webp)
 
 At the top of the settings page, two notices show your store mode and remind you that the method shows at checkout only for digital products, and only when **Renewal Billing** is set to **Gateway Billing**.
@@ -118,7 +115,7 @@ Stripe always calculates and collects the tax. **Tax settings from** decides whi
 
 ## Step 6: Add the Webhook in Stripe
 
-Stripe sends payment, refund and subscription updates to your store through a webhook.
+Stripe sends payment, refund and subscription updates to your store through a webhook, so your site must use HTTPS and be reachable from the internet.
 
 1. Copy the **Webhook URL** from the FluentCart settings page.
 2. Under **How to configure?**, click **Add endpoint**. It opens Stripe's create-endpoint page for the mode of the credentials tab you have open, with the events below already selected. Paste the webhook URL as the endpoint URL. Do this for each mode you use (test and live).
@@ -163,6 +160,9 @@ Managed Payments is also hidden when:
 * The cart charges shipping.
 * The cart total is zero.
 * The customer is renewing, upgrading or paying early for a subscription that another payment method started.
+* The customer is paying an existing order that was started with another payment method.
+
+The reverse also applies. When a customer renews, upgrades or pays early for a subscription that Managed Payments started, or pays an order that was started with it, **Stripe Checkout** is the only payment method shown.
 
 ## Orders and Tax
 
@@ -174,7 +174,8 @@ For example, if Stripe adds $7.00 tax on top of a $100 product, the order shows 
 
 Refund from the order in FluentCart, in full or in part. Stripe processes the refund. FluentCart records it as refunded as soon as Stripe accepts it, even while Stripe still shows it as pending.
 
-* Refunds you or Stripe make in the Stripe Dashboard reach FluentCart through the webhook.
+* Refunds you or Stripe make in the Stripe Dashboard reach FluentCart through the webhook. They are recorded once Stripe completes them.
+* A refund amount must be a whole number of the currency's smallest unit, such as whole cents.
 * Customers can also ask Link for a refund. Stripe can approve eligible requests without asking you. Change this in your Managed Payments settings in Stripe.
 
 ## Subscriptions
@@ -182,7 +183,7 @@ Refund from the order in FluentCart, in full or in part. Stripe processes the re
 Stripe bills subscriptions automatically. Renewals, failed payments, cancellations and status changes reach FluentCart through the webhook. Each renewal records its own tax.
 
 * **Sync from gateway** in the subscription's actions menu reloads the subscription from Stripe.
-* **Cancel Subscription** stops the subscription at the end of the paid period, or at once if you choose to cancel immediately.
+* **Cancel Subscription** stops the subscription at the end of the paid period, or at once if you choose to cancel immediately. A period-end cancel keeps the subscription **Active** and shows **Cancels on** with the end date until then. The cancellation email is sent when it ends.
 * Pause, resume, and moving the subscription to another payment method are not available.
 * Free trials and signup fees from FluentCart are sent to Stripe.
 
@@ -220,6 +221,7 @@ The add-on needs only FluentCart. One-time payments, subscriptions, refunds, tax
 | Pay remaining installments early | Pro | Customer pays the rest through Managed Payments; the Stripe subscription then ends. |
 | Plan upgrades | Pro | An upgrade of a Managed Payments subscription pays through Managed Payments. A Stripe or PayPal subscription cannot upgrade into it. |
 | Saved cards | Pro | Hidden when Managed Payments is offered. |
+| [Multi-Currency](/guide/store-management/multi-currency-storefront) | Pro | Works. Stripe charges in the currency the customer checks out in. |
 
 ## Receipts and Support
 
@@ -253,3 +255,6 @@ FluentCart does not send its order-placed, trial-ending, past-due, payment-metho
 * **Standard Stripe disappeared for digital products:** This is intended. When Managed Payments is offered, FluentCart hides the standard Stripe card and saved cards so digital sales go through the merchant of record. Physical carts still use standard Stripe.
 * **Orders stay pending after payment:** The webhook is not reaching your store. Check the endpoint URL, the selected events, and that the signing secret is in the field for the current store mode.
 * **The order tax looks different from my FluentCart tax rates:** Stripe calculates the tax for Managed Payments orders, so the order shows Stripe's amount.
+* **"Your previous payment attempt is still being processed."** The customer started a Stripe payment for this order that has not finished yet. They wait a moment and try again. Starting a second payment for the same order is blocked so the customer is not charged twice.
+* **"… is a three-decimal currency and is not supported for payment processing."** The order is in a currency such as KWD or BHD. Use another payment method for that currency.
+* **Install & Activate fails with "Failed to install addon":** Your server could not download the add-on. Try again later, or download the zip from the [FluentCart add-ons page](https://fluentcart.com/fluentcart-addons/) and upload it under **Plugins > Add New > Upload Plugin**.

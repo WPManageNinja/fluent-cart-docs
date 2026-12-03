@@ -31,6 +31,7 @@ To create a path from one variation to another, follow these steps:
     * **From Plan:** The variation the customer owns now (e.g., "Single Site Yearly License").
     * **To Plan(s):** One or more variations of the same product they can upgrade to (e.g., "5 Sites Yearly License" or "50 Sites Lifetime License"). Variations already targeted from this plan aren't listed.
     * **Prorate:** Tick this to credit the customer for what they already paid. For a subscription, the credit covers the unused days left in the current billing period. For a one-time purchase, it's the full amount they paid. No credit is given during a real free trial.
+    * **Include signup fee in prorated credit:** Shown when **Prorate** is ticked, and on by default. The credit then also covers the signup fee the customer paid on the old plan, unless it was refunded, prorated by the days left in the billing period. Once a renewal has been paid, the credit is based on that renewal payment instead. Untick it to credit the plan price only. Changing this option needs FluentCart Pro 2.3.4 or newer.
     * **Discount Amount:** A fixed amount in your store currency taken off the upgrade price. It's added on top of any prorate credit. The combined credit never exceeds the price of the new plan.
 
 3.  Click **Save**. The path is saved straight away, so you don't need to update the product.
