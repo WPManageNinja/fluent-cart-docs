@@ -24,4 +24,16 @@ If your store sells to customers in the European Union, VAT compliance requires 
 [**European Union (EU) VAT →**](/guide/tax-&-duties/european-union-vat)
 :::
 
+## When a Payment Method Collects the Tax
+
+Some payment methods sell as **merchant of record** and calculate the tax themselves, such as [Stripe Managed Payments](/guide/payments-checkout/connecting-payment-gateways/stripe-managed-payments-settings). When the customer picks one of these at checkout, FluentCart changes the checkout:
+
+* FluentCart adds no tax from your rates. The order summary shows **Tax is calculated at payment.** instead.
+* The VAT number field is hidden and not required.
+* The summary updates when the customer switches payment method, and FluentCart's tax returns for a method that does not collect tax.
+
+If the tax changes because the customer switched method after the page was priced, checkout stops and asks them to review the order and place it again. Their entered details and order note are kept.
+
+Carts where no offered payment method collects tax, or stores with tax turned off, are not affected.
+
 By following these guides, you can create a flexible and automated tax system that keeps your store compliant and your checkout process seamless for customers.

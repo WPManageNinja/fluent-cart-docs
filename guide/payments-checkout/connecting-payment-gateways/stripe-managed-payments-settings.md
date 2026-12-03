@@ -7,7 +7,7 @@
 Stripe Managed Payments is a separate payment method in FluentCart. It does not replace the standard [Stripe](/guide/payments-checkout/connecting-payment-gateways/stripe-settings) payment method, and it uses its own API keys.
 
 ::: info
-Stripe Managed Payments is a free add-on. It needs FluentCart 2.3.4 or newer. With an older version, the add-on shows a notice and does not activate. FluentCart Pro is not required.
+Stripe Managed Payments is a free add-on. It needs FluentCart 2.3.4 or newer and WordPress 6.7 or newer. With an older FluentCart version, the add-on shows a notice and does not activate. FluentCart Pro is not required.
 :::
 
 ## Which Payment Method Sells What
@@ -23,7 +23,7 @@ A cart counts as digital when every item's product type is digital. A cart with 
 
 ## Before You Start
 
-* **FluentCart 2.3.4 or newer.**
+* **FluentCart 2.3.4 or newer** and **WordPress 6.7 or newer.**
 * **An HTTPS site that Stripe can reach**, so payment updates arrive through the webhook.
 * **A Stripe account where Managed Payments is ready to use.** See [Step 1](#step-1-get-your-stripe-account-ready).
 * **Digital products only:** software, downloads, SaaS and other automated online services.
@@ -73,6 +73,7 @@ Stripe does not say whether test mode needs its own activation. Make a test purc
 3. Locate **Stripe Managed Payments** in the list and click **Manage**.
 4. If the add-on is not installed yet, click **Install & Activate** (with Pro) or **Download** (without Pro) and install it under **Plugins > Add New**.
 
+<!-- TODO(screenshot): re-shoot after core 3436bb6d11 (Managed Payments badge replaces the Stripe wordmark in this list). Plan: scripts/screenshots/plans/stripe-managed-payments.json, --only=managed-payments-in-payment-list -->
 ![Screenshot of Stripe Managed Payments in the FluentCart payment methods list with its Manage button](/images/payments-checkout/stripe-managed-payments/managed-payments-in-payment-list.webp)
 
 At the top of the settings page, two notices show your store mode and remind you that the method shows at checkout only for digital products, and only when **Renewal Billing** is set to **Gateway Billing**.

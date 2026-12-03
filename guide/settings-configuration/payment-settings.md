@@ -59,6 +59,7 @@ FluentCart supports a wide range of global and regional payment processors. Some
  * **[Flutterwave](/guide/payments-checkout/connecting-payment-gateways/flutterwave-settings):** A powerful solution for businesses to accept payments across Africa via Bank Transfer, Cards, and Mobile Money.
  * **[Mercado Pago](/guide/payments-checkout/connecting-payment-gateways/mercado-pago-settings):** A widely used payment solution in Latin America that allows you to accept credit cards, debit cards, and local payment methods across multiple countries.
  * **[SSLCommerz](/guide/payments-checkout/connecting-payment-gateways/sslcommerz-settings):** A popular payment gateway for accepting payments via cards, mobile banking, and internet banking.
+ * **[Stripe Managed Payments](/guide/payments-checkout/connecting-payment-gateways/stripe-managed-payments-settings):** For digital products only. Stripe sells them as merchant of record, collects and pays the tax, and handles disputes.
 
 ### Add-ons That Require FluentCart Pro
 

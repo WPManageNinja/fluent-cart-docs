@@ -38,6 +38,12 @@ Cloudflare R2 requires **FluentCart Pro**. Without Pro, the R2 row shows an **Up
 
 [Read the full Cloudflare R2 setup guide →](/guide/storage/cloudflare-r2)
 
+### S3-Compatible Providers
+
+With **FluentCart Pro**, you can also connect any storage service that supports the S3 API, such as Tigris, DigitalOcean Spaces, Wasabi, Backblaze B2, MinIO or Linode. Click **Add provider** on the **Storage Providers** screen, enter a name and the service's endpoint, then add your keys and bucket. Each provider you add gets its own row in the list and its own tab in the product file picker. Google Drive, Dropbox, OneDrive and FTP are not supported.
+
+[Read the S3-compatible storage guide →](/guide/storage/s3-compatible), with step-by-step guides for [Tigris](/guide/storage/tigris) and [Backblaze B2](/guide/storage/backblaze-b2).
+
 ## Provider List, Enable / Disable, and Edit
 
 On the **Storage Providers** screen, each provider shows an **Active** or **Inactive** badge. **Local** has an on/off toggle right in the list.
