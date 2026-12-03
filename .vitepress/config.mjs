@@ -446,6 +446,7 @@ export default defineConfig({
               link: '/guide/payments-checkout/index', // Link to its index.md
               items: [
                 { text: 'Stripe Settings', link: '/guide/payments-checkout/connecting-payment-gateways/stripe-settings' },
+                { text: 'Stripe Managed Payments Settings', link: '/guide/payments-checkout/connecting-payment-gateways/stripe-managed-payments-settings' },
                 { text: 'PayPal Settings', link: '/guide/payments-checkout/connecting-payment-gateways/paypal-settings' },
                 { text: 'Paddle Settings', link: '/guide/payments-checkout/connecting-payment-gateways/paddle-settings' },
                 { text: 'Mollie Settings', link: '/guide/payments-checkout/connecting-payment-gateways/mollie-settings' },
@@ -646,7 +647,15 @@ export default defineConfig({
           items: [
             { text: 'Storage Overview', link: '/guide/storage/' },
             { text: 'Amazon S3', link: '/guide/storage/aws-s3' },
-            { text: 'Cloudflare R2', link: '/guide/storage/cloudflare-r2' }
+            { text: 'Cloudflare R2', link: '/guide/storage/cloudflare-r2' },
+            {
+              text: 'S3-Compatible Storage',
+              link: '/guide/storage/s3-compatible',
+              items: [
+                { text: 'Tigris', link: '/guide/storage/tigris' },
+                { text: 'Backblaze B2', link: '/guide/storage/backblaze-b2' }
+              ]
+            }
           ]
         },
         {
