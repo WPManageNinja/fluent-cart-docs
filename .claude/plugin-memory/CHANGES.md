@@ -5,6 +5,18 @@ This file is the bridge between the changelog the user pastes and the doc edits 
 
 ---
 
+## 2.3.4 release builds tested on cart.local (Dec 3, 2026)
+- Zips in ~/Downloads (fluent-cart-2.3.4, fluent-cart-pro-2.3.4, stripe-managed-payments 1.0.0) are byte-identical in app/ to core/Pro origin/develop and the add-on's develop (46d9df1).
+- Stripe Managed Payments Step 2 rewritten: install card states (Not Installed -> Install & Activate with Pro / Download without Pro opens fluentcart.com/fluentcart-addons; Installed - Not Active -> Activate Addon; failure -> "Failed to install addon", button becomes "Install Addon"). New shot managed-payments-install-card (plan stripe-managed-payments-install.json, needs add-on folder absent). All 5 old shots re-taken on the release build (MOR badge).
+- RELEASE ISSUE (not docs): api.fluentcart.com/addons/download/stripe-managed-payments-for-fluent-cart/latest.zip returns 404 "Unknown addon" on Dec 3, so Install & Activate fails; fluentcart.com/fluentcart-addons does not list the add-on yet.
+- Not in Plugin Addons list on Features & addon; only on Payment Settings.
+
+## 2.3.4 (Dec 3, 2026) changelog gap-check
+- Core/Pro 2.3.4 = origin/develop (core ec8cf71718, Pro a79bdc70); 75 core commits since 2.3.3, all matched to the user's changelog.
+- Docs added: upgrade paths "Include signup fee in prorated credit" (#3852; default on, only when Prorate ticked, Pro 2.3.4 needed); scheduled cancel ("Cancels on", Cancel hidden, reminders skipped, cancel email at real end; only Stripe MoR returns live status today, Paddle still marks canceled) in managing-subscriptions, customer-dashboard/subscriptions, subscription-report, future-renewals, stripe-managed-payments; FluentCRM keeps suppressed contacts; Checkout Fields needs store/sensitive (#3866); Place Order held until shipping chosen (#3831); changelog.md 2.3.4 entry.
+- Checked, no change needed: ?currency= links still work (#3706 only stops the switcher adding it); Paddle never offered for Store Billing (already documented); coupon, not-found, FluentHub, security fixes need no doc text.
+- Nothing to remove: Stripe Managed Payments and S3-compatible storage both ship in 2.3.4.
+
 ## Unreleased: S3-compatible storage providers (Pro), Tigris guide, Dec 3, 2026
 - **Source:** Pro `develop` (`339f3feb` S3-compatible providers, `9d54f144` prevent-overwrite for R2/S3-compatible, `1491a6d9` key trimming, `149434d0` list errors). Pro built on cart.local with `FLUENTCART_CORE_DIR=~/Desktop/WPManageninja-clone-from-git/fluent-cart npm run build` (default core path is stale); `config/app.php` restored to `env => dev` from a scratchpad backup.
 - **Live test on cart.local with the user's Tigris account:** provider `s3c_1` (Tigris, `https://t3.storage.dev`, bucket `fct-tigris-test-kece9q`). Connection check, upload, list/search, signed download (7-day cap, customer filename), prevent-overwrite refusal, delete, key trimming and wrong-secret rejection all passed; test files removed.

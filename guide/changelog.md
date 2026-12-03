@@ -1,6 +1,39 @@
 # Changelog
 Stay updated with the latest improvements, new features, bug fixes, and performance enhancements in FluentCart.
 
+## FluentCart v2.3.4
+*Released on Dec 3, 2026*
+
+::::: code-group
+
+```markdown [✨ Newly Added]
+• Adds the Stripe Managed Payments add-on, with Stripe as Merchant of Record
+• Adds S3-compatible storage providers, including DigitalOcean Spaces, Wasabi, Backblaze B2, and MinIO (Pro only)
+• Adds an option to include the signup fee in prorated upgrade credit
+• Adds subscription cancellation dates across the admin, customer portal, and reports
+```
+
+```markdown [🚀 Improvements]
+• Improves email verification and the FluentCRM integration
+• Improves payment gateway configuration and payment processing
+• Improves checkout tax calculation, Tax ID handling, and shipping validation
+• Improves Checkout block product selection and modal checkout
+• Improves the Product module, including sorting, pagination, categories, and advanced variation selection
+• Improves subscription billing, renewals, reactivations, and invoice generation
+• Improves subscription email translations and renewal notifications
+• Improves the admin UI, responsive layouts, accessibility, and report filters
+• Improves file management and the Cloudflare R2 integration
+```
+
+```markdown [🐞 Bug fixes]
+• Fixes recurring fixed-amount coupon discounts
+• Fixes missing pages showing an error instead of a not-found screen
+• Fixes the FluentHub download link
+• Fixes issues found in regular security audits
+```
+
+:::::
+
 ## FluentCart v2.3.3
 *Released on Nov 20, 2026*
 
