@@ -113,6 +113,10 @@ FluentCart fetches the addon from the FluentCart CDN (Fluent PDF comes from Word
 
 When an addon is installed but inactive, the card shows **Activate** instead. You can also click anywhere on a card's row to open the add-on page once it is installed.
 
+::: info Add-ons that need a newer FluentCart
+If an add-on needs a newer version of FluentCart than the one you run, FluentCart stops the install or update, whether you use this page, the WordPress plugin uploader, or a plugin update. The add-on version you already had stays installed and active. The message names the FluentCart version the add-on needs, so update FluentCart first, then install or update the add-on again.
+:::
+
 ### FluentCart Bricks Blocks
 
 If you build your site with the **Bricks** theme, the **FluentCart Bricks Blocks** addon adds fifteen more FluentCart elements to the Bricks editor, covering the cart, checkout, product search, categories, and the customer dashboard.

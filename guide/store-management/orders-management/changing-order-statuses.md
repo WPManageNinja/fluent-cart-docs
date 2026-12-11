@@ -31,7 +31,8 @@ You can change an order's status and perform other related actions from the **[O
     * **Back to processing:** Shown only while the order is **Completed**. Moves it back to **Processing**, for example when it still needs [editing](/guide/store-management/orders-management/editing-existing-orders).
     * **Sync Order Statuses:** Shown while the order is neither completed nor canceled. Re-checks the order's payment and order statuses against its transactions.
     * **Receipt:** Opens the customer's receipt in a new tab.
-    * **Generate missing licenses:** Appears only when a licensed product in the order is missing its license key (FluentCart Pro).
+    * **Resend receipt to customer:** Shown for a paid or partially refunded order with a customer email, except renewal orders. Sends the purchase receipt email again. See [Resending the Purchase Receipt](/guide/store-management/orders-management/order-details-overview#resending-the-purchase-receipt).
+    * **Generate missing licenses:** Shown when the order contains a licensed product (FluentCart Pro). It creates only the licenses the order is missing, never a duplicate, and first restores any bundle items that dropped off the order. If nothing is missing, you see **All licenses are in place. No action is needed.** Licenses are issued only for a paid first order, so the action is refused on renewal, unpaid, and refunded orders.
     * **Delete order:** Appears for test-mode orders and canceled orders.
 
     ![Screenshot of the More Action dropdown](/images/store-management/changing-order-statuses/order-more-actions-dropdown.webp)

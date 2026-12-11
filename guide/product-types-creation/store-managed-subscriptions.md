@@ -93,6 +93,10 @@ FluentCart checks store-billed subscriptions every hour, so renewals run on thei
 
 FluentCart never creates a second renewal while an open one is still waiting to be paid.
 
+::: info Renewals with a zero total
+A renewal can cost nothing, for example when a recurring coupon takes off the full price. FluentCart completes a $0 renewal on its own, without a gateway charge, and sends the customer no payment request, renewal reminder, or past-due email for that cycle. The free cycle still counts toward the number of payments in the plan, so a plan whose last cycle is free completes as usual.
+:::
+
 | Billing interval | Invoice created | Grace period after the due date |
 |---|---|---|
 | Daily | On the due date | 1 day |

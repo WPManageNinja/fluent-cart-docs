@@ -158,6 +158,7 @@ These are read-only. Ask in plain language and the assistant pulls the answer fr
 
 * **Your store at a glance:** store details, currency, and headline stats such as recent orders, revenue, customers, and active subscriptions.
 * **Orders:** search and filter orders, open a single order's full money breakdown, and review its activity history (status changes, payments, refunds, notes, and emails sent).
+* **Order receipts:** with the **Get Order Receipt** tool, fetch the link to an order's receipt PDF, the link to its receipt page, and the file name, for example for bookkeeping.
 * **Customers:** find customers by name, email, location, or lifetime value, and open a full profile with order and subscription history.
 * **Products & inventory:** search products, see full product detail with per-variation stock, and get a "what needs restocking?" view.
 * **Subscriptions:** search subscriptions and open one to see its billing schedule and renewal history.

@@ -23,7 +23,25 @@ At the top of the screen, you’ll see the main order information and quick acti
 * **Order Status and Badges:** The order status, plus a **B2B** badge for business purchases. The order date and order type also appear under the title.
 * **Refund Button:** Initiates the [refund process](/guide/store-management/orders-management/processing-refunds) for the order.
 * **Edit Button:** Allows you to enter [edit mode for the order](/guide/store-management/orders-management/editing-existing-orders).
-* **More Action Dropdown:** Contains **Change Shipping Status**, the status actions (**Mark As Complete**, **Cancel Order**, **Back to processing**), **Sync Order Statuses**, **Receipt**, and, when applicable, **Generate missing licenses** and **Delete order**. See [Changing Order Statuses](/guide/store-management/orders-management/changing-order-statuses).
+* **More Action Dropdown:** Contains **Change Shipping Status**, the status actions (**Mark As Complete**, **Cancel Order**, **Back to processing**), **Sync Order Statuses**, **Receipt**, and, when applicable, **Resend receipt to customer**, **Generate missing licenses**, and **Delete order**. See [Changing Order Statuses](/guide/store-management/orders-management/changing-order-statuses).
+
+#### Resending the Purchase Receipt
+
+If a customer lost their receipt email or never got it, you can send it again from the order page:
+
+1. Open the order and click the **More Action** dropdown.
+2. Click **Resend receipt to customer**.
+3. Confirm with **Yes, send receipt**.
+
+![Screenshot of the Resend receipt to customer confirmation showing the customer's email address](/images/store-management/changing-order-statuses/order-resend-receipt-confirm.webp)
+
+FluentCart sends the same purchase receipt email the customer got at checkout to the email address on the order, and shows **Receipt sent to the customer.** The **Activity** card then records **Receipt resent** with the address it went to. Resending the receipt does not run your integrations again.
+
+The option appears only for a paid or partially refunded order that has a customer email address. It does not appear for canceled or failed orders, or for renewal orders.
+
+::: info
+If the email can't go out, you see why instead: the order has no customer email address, another plugin stopped the email, or the email could not be sent and you should check your [email settings](/guide/settings-configuration/email-configuration/mailing-settings).
+:::
 
 ### 2. Order Items
 

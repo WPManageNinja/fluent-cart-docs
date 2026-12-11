@@ -18,6 +18,8 @@ These settings control how additional information is presented on your individua
 * **Show Relevant in Product Modal:** If your theme uses a product quick-view or modal pop-up, this option will display those same relevant products within that modal view. This provides a seamless cross selling opportunity without requiring the customer to navigate to a new page.
 * **Show Reviews In Single Page:** When enabled, your single product pages show the [product review section](/guide/store-management/product-reviews/displaying-reviews) with the rating summary and the customer reviews. This checkbox, and the **Product Rating** section below, only appear while Product Reviews are switched on in your [review settings](/guide/store-management/product-reviews/review-settings).
 
+  This setting controls only the automatic review section. Review blocks you place on a product page yourself still show when it is off.
+
   ![Screenshot of the Show Reviews In Single Page checkbox in the Product Page settings](/images/settings-configuration/product-page-settings/product-page-show-reviews.webp)
 
 ::: info
