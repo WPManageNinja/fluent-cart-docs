@@ -108,7 +108,8 @@ You can also customize the appearance and text of the Paddle checkout button:
 * **Paddle Checkout Theme:** Select a **Light** or **Dark** theme for the Paddle checkout modal.
 * **Paddle Checkout Button Text:** Customize the text that appears on the payment button (e.g., "Pay with Card", "Proceed to Paddle").
 * **Button Styling:** Adjust the **Button Color**, **Button Hover Color**, **Button Text Color**, and **Button Font Size** to match your store's design.
-* **Disable Webhook Verification (Test purpose only):** Leave this unchecked. Webhook verification confirms that notifications really come from Paddle. Tick the box only while debugging in test mode, never on a live store.
+
+FluentCart verifies every Paddle webhook with your **Webhook Secret**, in test mode as well as live, so make sure the secret is saved for both modes you use.
 
    ![Screenshot of Customization](/images/payments-checkout/paddle-payment/customization-options.webp)
 

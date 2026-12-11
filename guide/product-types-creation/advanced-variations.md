@@ -188,6 +188,17 @@ When everything looks right, click **Update X variants** at the bottom of the fo
 
 Clicking **Cancel** leaves group-edit mode and returns you to the regular single-variant view without applying anything.
 
+## Repairing Older Advanced Variation Products
+
+If you created advanced variation products on FluentCart 1.0.3 to 1.7.0, some variations may have lost their links to their attribute options. FluentCart 2.3.5 adds a WP-CLI command that restores those links:
+
+```bash
+wp fluent_cart repair_variation_links
+```
+
+* Add `--dry-run` to see what would change before the command writes anything.
+* Add `--product=<id>` to repair one product only.
+
 ## How Advanced Variations Appear to Customers
 
 Once your product is published, all the attributes you configured turn into interactive selectors on the storefront. Each attribute renders in the style you chose, so customers can mix and match options to land on the exact variant they want.

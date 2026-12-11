@@ -13,7 +13,15 @@ For each subscription, you can quickly see:
 * **Plan:** The recurring cost and billing frequency (e.g., "$79.00 per year, until cancel.").
 * **Payment Method:** The saved payment method used for automatic renewals (e.g., the last four digits of a credit card).
 
-![Screenshot of Subscription](/images/customer-dashboard/subscriptions/subscriptions-1.webp)
+A manual subscription, one you pay yourself each time, shows **Next payment due on** with the date instead of **Auto renews on**. A canceled, paused, or expired subscription shows no renewal date. If you still have access, it shows **Access valid until** with the last day of access.
+
+![Screenshot of Subscription Plans with the status tabs highlighted](/images/customer-dashboard/subscriptions/subscriptions-1.webp)
+
+#### Filtering and Sorting Your Subscriptions
+
+Use the tabs above the list to show **All**, **Active**, **Trialing**, **Canceled**, or **Expired** subscriptions. To change the order, click the sort button (the up and down arrows) and choose **Date**, **Next Payment**, or **Amount**, then **Ascending** or **Descending**. When you sort by **Next Payment**, plans that won't renew again, such as canceled or expired ones, go to the end of the list.
+
+![Screenshot of the Subscription Plans Sort By menu with Date, Next Payment, and Amount](/images/customer-dashboard/subscriptions/subscriptions-sort.webp)
 
 
 ### Managing an Individual Subscription

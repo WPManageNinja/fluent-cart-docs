@@ -18,7 +18,9 @@ The main Licenses page presents a list of all your available licenses. Each lice
 
 You can navigate through pages if you have many licenses (e.g., "Page 1 of 1", "10/page Total 1").
 
-![Screenshot of Licenses](/images/customer-dashboard/licenses/licenses-1.webp)
+To narrow the list, click a status tab: **All**, **Active**, **Expired**, or **Disabled**. To reorder it, click the sort button (the up and down arrows) and choose **Date** or **Expiry Date**, then **Ascending** or **Descending**.
+
+![Screenshot of Licenses with the status tabs highlighted and an arrow pointing to the sort button](/images/customer-dashboard/licenses/licenses-1.webp)
 
 
 ## Managing an Individual License

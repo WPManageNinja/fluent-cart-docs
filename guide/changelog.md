@@ -1,6 +1,51 @@
 # Changelog
 Stay updated with the latest improvements, new features, bug fixes, and performance enhancements in FluentCart.
 
+## FluentCart v2.3.5
+*Released on Dec 11, 2026*
+
+::::: code-group
+
+```markdown [✨ Newly Added]
+• Adds inner blocks to the Buy Section, with new Variation Price, Variation Selector, Quantity, and Bundle Items blocks
+• Adds an editor warning when a Buy Section lacks a needed block
+• Adds a product and variation picker to the Product SKU, Stock, and Product Package Description blocks
+• Adds Gallery Content and Gallery Controls blocks, and a Selected variation only thumbnail option
+• Adds a Tabs block with Tab, Tab Header, and Tab Content blocks
+• Adds status tabs, sorting, and search to the customer portal
+• Adds status tabs and sorting to Licenses in the customer portal (Pro only)
+• Adds automatic completion of zero-total renewals
+• Adds a Get Order Receipt tool to the MCP server
+• Adds the wp fluent_cart repair_variation_links command for advanced variation products
+• Adds a Resend receipt to customer action to the order page
+• Adds a version check that stops incompatible add-on installs and updates
+```
+
+```markdown [🚀 Improvements]
+• Improves product titles, which now allow 255 characters
+• Improves keyboard and screen reader access on the checkout page
+• Improves security through ongoing audits and routine hardening of FluentCart and FluentCart Pro
+```
+
+```markdown [🐞 Bug fixes]
+• Fixes subscription dates and renewal text in emails, receipts, and the customer portal
+• Fixes canceled imported subscriptions staying active
+• Fixes recurring coupons on free trials and coupon discounts in pop-up checkout
+• Fixes gateway-canceled refunds, including Authorize.Net voids, still counting as refunded
+• Fixes stock counts for orders with the same variation on several lines
+• Fixes the empty cart drawer, the mini cart badge, and the floating cart button
+• Fixes product page blocks starting on different variants or following another product
+• Fixes placed review blocks hiding when Show Reviews In Single Page is off
+• Fixes standalone Add to Cart and Buy Now blocks ignoring the store's button colors
+• Fixes Bulk Edit loading and variants missing from the product picker
+• Fixes admin, storefront, license, and order bump text staying in English on translated sites
+• Fixes Generate missing licenses and the license term of bundle items (Pro only)
+• Fixes Paddle and Mollie subscription status and trial dates (Pro only)
+• Fixes upgrade links blocked by an unpaid upgrade order (Pro only)
+```
+
+:::::
+
 ## FluentCart v2.3.4
 *Released on Dec 3, 2026*
 

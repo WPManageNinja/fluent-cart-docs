@@ -29,7 +29,7 @@ By the end, you will be able to confidently sell and manage any downloadable ite
 
 ### 1. Basic Product Information
 
-* **Title:** Enter the main name of your digital product (e.g., "E-Book: Mastering FluentCart").
+* **Title:** Enter the main name of your digital product (e.g., "E-Book: Mastering FluentCart"). It can be up to 255 characters long.
 * **Short description:** Provide a brief, concise summary of the digital product.
 * **Long Description:** Use the rich text editor to write a detailed description of your product, including its benefits and content.
 

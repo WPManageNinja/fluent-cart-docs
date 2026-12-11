@@ -81,6 +81,8 @@ A recurring coupon that brings a subscription's payment down to zero works only 
 
 Under **Recurring Coupon**, tick **Make this coupon recurring**. The discount then applies automatically on every renewal as well, with no manual work required.
 
+A recurring coupon also works on a plan with a free trial and no signup fee. Nothing is due at checkout, and the discount applies to every renewal after the trial.
+
 #### What Happens with a One-Time Coupon on a Subscription
 
 If you leave **Make this coupon recurring** off, the discount only applies to the first payment. Because payment gateways bill a fixed recurring price, FluentCart handles the discounted first payment differently:

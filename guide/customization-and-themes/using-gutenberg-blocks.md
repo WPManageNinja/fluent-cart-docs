@@ -35,6 +35,10 @@ You will see all the blocks listed below. Here is a fast look at all the FluentC
  * Product Categories List
  * Excerpt
  * Product Package Description
+ * Product Gallery
+ * Product SKU
+ * Stock
+ * Tabs
  * Product Reviews
  * Rating Summary with Review
  * Review List
@@ -263,6 +267,8 @@ The Buy Now button is a powerful shortcut designed for landing pages to trigger 
 
   * **Additional CSS Class(es):** Enter custom code here if you want to add unique styling, such as custom hover animations or specialized border effects.
 
+Unless you pick colours on the block, the button uses your store's button colours instead of the WordPress default dark grey.
+
    ![Screenshot of FluentCart Blocks](/images/customization-and-themes/using-fluentcart-blocks/buy-now-8.webp)
 
 ### 15. Add to Cart Button 
@@ -280,18 +286,45 @@ The Add to Cart button is a standalone tool that allows customers to add a speci
 
   * **Additional CSS Class(es):** Enter custom code here if you want to apply unique CSS styling, such as custom hover states or specialized animations.
 
+Unless you pick colours on the block, the button uses your store's button colours instead of the WordPress default dark grey.
+
    ![Screenshot of FluentCart Blocks](/images/customization-and-themes/using-fluentcart-blocks/add-to-cart-9.webp)
 
 ### 16. Buy Section 
 
-This block acts as the functional hub of your product page. It brings together all the essential purchase elements—like price, quantity, and action buttons—into one convenient area for your customers.
+This block acts as the functional hub of your product page. It brings together all the essential purchase elements, like price, variation choices, quantity, and action buttons, into one area for your customers.
 
 **Settings:** You can control how the block identifies which product to display.
 
   * **Query type:** Set this to **Default** to automatically pull details from the current product page, or choose **Custom** to manually select a specific item from your inventory.
-  * **Included Elements:** The block automatically renders the product price, a Quantity selector (with plus and minus buttons), and both Buy Now and Add To Cart buttons to provide a complete shopping experience.
-
   * **Additional CSS Class(es):** Enter custom code here if you want to apply unique styling or specialized layout adjustments to the entire buy section container.
+
+#### Default Layout or Your Own
+
+Left empty, the Buy Section shows its default layout: the price, the variation choices, a **Quantity** selector, and the **Buy Now** and **Add To Cart** buttons. The editor reminds you with "Add blocks to build your own layout. Leave it empty to show the default layout."
+
+To arrange the parts yourself, add blocks inside the Buy Section. These blocks are made for it and can only be placed inside one:
+
+  * **Variation Selector:** Lets shoppers pick a variation of the product. It has its own colours for buttons, selected buttons, tabs, and option labels. Any colour you leave empty uses your store colours. You can add more than one, and they stay in sync.
+  * **Variation Price:** Shows the price of the selected variation, with separate colours and font sizes for the sale price, compare price, subscription terms, and tax label.
+  * **Quantity:** Lets shoppers choose how many to buy. Set **Show Label**, **Label Text** (default "Quantity"), and **Border Radius**. It shows only for a one-time price, not for subscriptions.
+  * **Bundle Items:** Lists the items in the bundle of the selected variation.
+
+You can also add **Buy Now Button**, **Add to Cart Button**, **Product SKU**, **Stock**, **Product Package Description**, and any regular WordPress block, such as headings, columns, or images. FluentCart blocks inside a Buy Section use the section's product and follow the variation the shopper picks. Buttons inside it also use the section's button style.
+
+![Screenshot of List View showing a Buy Section with Variation Price, Variation Selector, Quantity, Add to Cart, and Buy Now blocks inside it](/images/customization-and-themes/using-fluentcart-blocks/buy-section-inner-blocks.webp)
+
+#### Editor Warnings
+
+When you build your own layout, the editor shows a yellow notice if shoppers would not be able to buy from it. The notices appear only in the editor, never on your site:
+
+  * **No buy button:** "Shoppers cannot buy here: add a Buy Now or Add to Cart button."
+  * **No Variation Selector** on a product with more than one variation: shoppers can't choose a variation, so the section sells only the default one.
+  * **No Buy Now button** on a subscription product: **Add to Cart** is hidden for subscriptions, so the product can't be bought without **Buy Now**.
+
+![Screenshot of the block editor showing two yellow Buy Section warnings above a lone Add To Cart button](/images/customization-and-themes/using-fluentcart-blocks/buy-section-warnings.webp)
+
+A Buy Section can't go inside another Buy Section. If you nest one, the editor says so and the inner section shows nothing on your site.
 
    ![Screenshot of FluentCart Blocks](/images/customization-and-themes/using-fluentcart-blocks/buy-section-10.webp)
 
@@ -361,10 +394,11 @@ For stores selling furniture, books, appliances, food, or anything where size an
 
 **Inspector Settings:** Use the settings tab (gear icon) to control what the table displays.
 
-* **Show Package Name:** Toggle the package label row (e.g., "Gift box"). Turn off if customers only care about dimensions and weight.
+* **Product:** Pick the product and the variation to show. You need this only when the block is used on its own, outside a product page, Product Info, or Buy Section. The block then starts on the variation you picked and still follows the shopper's choice after that.
+* **Show Name:** Toggle the package label row (e.g., "Gift box"). Turn off if customers only care about dimensions and weight.
 * **Show Dimensions:** Toggle the `L × W × H` row. Hides automatically if the selected package has no dimensions configured.
 * **Show Product Weight:** Toggle the product's own weight (excluding the package).
-* **Show Shipping Weight (Total):** Toggle the combined product + package weight. This value mirrors what FluentCart uses for shipping rate calculation, so the number on the product page matches the number used at checkout.
+* **Show Total Weight:** Toggle the combined product + package weight. This value mirrors what FluentCart uses for shipping rate calculation, so the number on the product page matches the number used at checkout.
 
 **Variant-Aware Switching**
 
@@ -376,7 +410,7 @@ The block ships inside FluentCart's default single-product template, so any bloc
 
 **Styling**
 
-The table uses CSS variables (border, text, and background) inherited from your theme, so it adapts to light and dark modes without additional CSS. For custom tweaks, add an **Additional CSS Class** and target the `[data-fluent-cart-package-description]` wrapper.
+The table uses CSS variables (border, text, and background) inherited from your theme, so it adapts to light and dark modes without additional CSS. In the style tab you can also set separate colours and font sizes for the **Label** and **Value** of each row. For custom tweaks, add an **Additional CSS Class** and target the `[data-fluent-cart-package-description]` wrapper.
 
 **Where Else Package Information Appears**
 
@@ -409,6 +443,67 @@ Two of the children let you override their wording, either by clicking the text 
 > [!Note]
 > Each FluentCart block comes with its own customization settings. After adding a block, check the settings panel on the right to adjust design, alignment, behavior, and visibility.
 
+### 22. Product Gallery
+
+The **Product Gallery** block shows a product's images and videos: a main image with zoom and a lightbox, plus a row of thumbnails. Left empty, it shows the standard gallery and you set its options on the gallery itself, including the new **Thumbnails** setting.
+
+To design your own gallery, add its two parts inside it as separate blocks:
+
+  * **Gallery Content:** The main image or video, with zoom and lightbox. Settings: **Enable image zoom** (on by default), plus **Border Radius**, **Border Width**, **Border Color**, and **Background Color** in the style tab.
+  * **Gallery Controls:** The thumbnails. Settings:
+    * **Orientation:** **Horizontal** (default) or **Vertical**.
+    * **Scrollable thumbnails:** Off by default.
+    * **Max thumbnails:** 1 to 50. Leave it empty for no limit.
+    * **Thumbnails:** **All images** (default) or **Selected variation only**, which shows only the images of the variation the shopper picked.
+    * In the style tab: **Thumbnail Size**, **Gap**, **Border Radius**, **Border Color**, and **Active Border Color**.
+
+![Screenshot of the Gallery Controls settings with Thumbnails set to Selected variation only](/images/customization-and-themes/using-fluentcart-blocks/gallery-controls-settings.webp)
+
+With **Selected variation only**, the thumbnails follow the variation the shopper picks on your site:
+
+![Screenshot of a product page where the Orange variation is selected and the gallery shows the orange hoodie](/images/customization-and-themes/using-fluentcart-blocks/gallery-selected-variation.webp)
+
+The first part you add copies the gallery's current layout and settings, so nothing jumps. You can mix in other blocks too, for example a **Row** or **Group** that puts the thumbnails beside the main image. Once the gallery has its own parts, its own settings panel is hidden and you style each part instead.
+
+### 23. Product SKU
+
+Shows the SKU of a product or of the variation the shopper picks. You can now use it anywhere, not only inside Products, Product Carousel, Product Info, or Related Products.
+
+  * **Product:** When the block is on its own, pick the product and variation. **Selected Variation** shows the SKU it starts with.
+  * **SKU Settings:** **Show Label** (on by default) and **Label Text** (default "SKU:").
+  * **Style:** Separate colours and font sizes for the **Label** and the **Value**.
+
+![Screenshot of the Product SKU block settings with the Product panel showing the selected variation and its SKU](/images/customization-and-themes/using-fluentcart-blocks/product-sku-picker.webp)
+
+### 24. Stock
+
+Shows whether a product is in stock, under the label "Availability:". You can now pick a variation as well as a product, and the block starts on that variation. It follows the shopper's variation pick after that.
+
+  * **Style:** Set colours for **In stock** and **Out of stock**, and a font size for the **Stock status**.
+
+### 25. Tabs
+
+The **Tabs** block shows content in tabs. Each tab has a title and its own content, and it works on any page, not only product pages. Use it for product details, specifications, FAQs, or shipping information.
+
+A new Tabs block starts with two tabs. Each **Tab** holds a **Tab Header** and a **Tab Content**:
+
+  * **Tab Header:** Starts with a "Tab title" paragraph. You can add other blocks to it, such as an icon image.
+  * **Tab Content:** Takes any blocks.
+
+**Settings:** Select the Tabs block to open the **Tabs** panel.
+
+  * **Tab list:** Every tab is listed by its title. Drag a row to reorder the tabs, or remove one with its **Remove** button. The last tab can't be removed.
+  * **Add tab:** Adds a new tab at the end.
+  * **Tab ID:** Optional. Give the open tab an ID, and a link ending in `#that-id` opens this tab. The editor warns you if another block on the page already uses the ID.
+  * **Move tab left / Move tab right:** Buttons in the block toolbar that move the selected tab.
+  * **Alignment:** **Wide** or **Full** width.
+
+![Screenshot of the Tabs block in the editor with the Tabs settings panel listing Description, Specifications, and FAQ](/images/customization-and-themes/using-fluentcart-blocks/tabs-block-settings.webp)
+
+On your site the first tab opens by default and all titles sit in one row that scrolls sideways when it doesn't fit. When the block itself is 600 px wide or less, the tabs turn into an accordion. Shoppers can also move between tabs with the keyboard. A tab with an empty title is left out.
+
+![Screenshot of the Tabs block on a page with the Specifications tab open](/images/customization-and-themes/using-fluentcart-blocks/tabs-block-frontend.webp)
+
 ## Product Review Blocks
 
 FluentCart adds six blocks for [product reviews](/guide/store-management/product-reviews/), so you can build your own review layout instead of relying on the default product page. They appear in the same **FluentCart** category in the block inserter, and they only render once **Enable Product Reviews** is turned on in **FluentCart > Settings > Product Reviews**.
@@ -420,27 +515,27 @@ Every block that you place on its own shares the same **Product** setting, and i
 * **Query type > Default:** The block shows whichever product is currently being viewed. Use this on a single product template, where the block should adapt to each product automatically.
 * **Query type > Custom:** The block always shows one specific product, chosen with the **Select Product** button. Use this on a landing page, your home page, or anywhere outside a product template.
 
-### 22. Product Reviews
+### 26. Product Reviews
 
 The all-in-one container, and the quickest way to add a full review section. It holds the rating summary, the review list, and the **Write a Review** button, and its **Layout** panel lets you rebuild the whole section from eleven ready-made layouts. **Classic** is free, and the rest need FluentCart Pro.
 
-### 23. Rating Summary with Review
+### 27. Rating Summary with Review
 
 The rating summary card on its own: the average score out of 5, a bar for each star level, and a **Write a Review** button underneath. Use it when you want the summary and the call to action together, with the reviews themselves placed somewhere else on the page.
 
-### 24. Review List
+### 28. Review List
 
 The customer reviews on their own, with filtering, sorting, and pagination but no summary card. Its **View Mode** offers **List**, **Grid**, **Masonry**, and **Slider**, and each part of a review card is its own block that you can reorder, remove, or restyle. **List** is free, and the other view modes need FluentCart Pro.
 
-### 25. Product Rating
+### 29. Product Rating
 
 The star rating on its own, as a compact inline element, with the number of reviews in brackets beside it. Ideal next to a product title, inside a card, or anywhere a full review section would be too much. You can hide it until a product reaches a **Minimum Reviews** count or a **Minimum Average Rating**.
 
-### 26. Write a Review
+### 30. Write a Review
 
 A single button that opens the review form in a drawer or a modal. Place it anywhere you want to invite feedback, and rewrite its three labels in the **Button Text** panel.
 
-### 27. Review Form
+### 31. Review Form
 
 The review form printed directly on the page, with no button. Use it on a dedicated page when you want the form always in view.
 
@@ -448,7 +543,7 @@ Every setting of these blocks, including the layout presets and the field-by-fie
 
 ## Currency Switcher Block
 
-### 28. Currency Switcher
+### 32. Currency Switcher
 
 A button that lets customers choose the currency they want to see prices in. It shows the current currency with its flag, code, and sign, and opens a list of your currencies when clicked. The block appears only when [Multi Currency](/guide/settings-configuration/multi-currency-settings) is on with at least two currencies, which requires FluentCart Pro. The editor preview shows the button as it will look on your site.
 

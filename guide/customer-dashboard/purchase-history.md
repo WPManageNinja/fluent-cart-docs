@@ -15,11 +15,19 @@ Once the store ships a physical order, a delivery badge and a short line appear 
 
 <!-- TODO(screenshot): Purchase History list on the customer portal with a delivery badge and line under a shipped order. Needs an order with a shipment on cart.local; take it from the customer account of that order. -->
 
-## Searching Your Orders
+## Filtering, Searching, and Sorting Your Orders
 
-Have a lot of past orders? No problem. Use the **Search bar** (look for the magnifying glass icon) at the top-right of your order list to quickly find the purchase you're looking for.
+Have a lot of past orders? The bar above the list helps you find one quickly.
 
-![Screenshot of Purchase History](/images/customer-dashboard/purchase-history/purchase-history-1.webp)
+* **Status tabs:** Click **All**, **Completed**, **Processing**, **On Hold**, or **Canceled** to show only orders with that status.
+* **Search:** Click the magnifying glass, type a product name or the order number shown in the **#** column, and press **Enter**. The search works inside the tab you have open.
+* **Sort:** Click the sort button (the up and down arrows) and choose **Date** or **Amount**, then **Ascending** or **Descending**. Newest orders come first by default.
+
+![Screenshot of Purchase History with the status tabs highlighted and an arrow pointing to the search button](/images/customer-dashboard/purchase-history/purchase-history-1.webp)
+
+![Screenshot of the Purchase History Sort By menu with Date, Amount, Ascending, and Descending](/images/customer-dashboard/purchase-history/purchase-history-sort.webp)
+
+If nothing matches the tab or your search, the list shows **No orders found**.
 
 
 ## Viewing Individual Order Details
