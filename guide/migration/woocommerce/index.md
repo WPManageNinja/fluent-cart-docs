@@ -20,7 +20,7 @@ The Migrator reads your WooCommerce orders, customers, and settings without chan
 | Page | When to read |
 |------|--------------|
 | [Wizard Walkthrough](/guide/migration/woocommerce/woocommerce-migration) | Start here. Full step-by-step run through the admin wizard, with screenshots. |
-| [What Gets Migrated](/guide/migration/woocommerce/woocommerce-what-is-migrated) | Before you start. Complete inventory of what transfers — and what's deliberately out of scope (shipping zones, product galleries, tags, reviews, gateway credentials). |
+| [What Gets Migrated](/guide/migration/woocommerce/woocommerce-what-is-migrated) | Before you start. Complete inventory of what transfers — and what's deliberately out of scope (shipping zones, product galleries, gateway credentials). |
 | [Subscriptions & Renewals](/guide/migration/woocommerce/subscription-renewals) | If you use WooCommerce Subscriptions. Explains how recurring billing changes hands and what decides whether a subscription keeps auto-charging. |
 | [WP-CLI Reference](/guide/migration/woocommerce/woocommerce-cli) | If your store has thousands of orders, or you prefer the terminal. Full flag reference and workflows. |
 | [Developer Mode](/guide/migration/woocommerce/woocommerce-developer-mode) | Before testing on staging. Explains the `FLUENT_CART_DEV_MODE` constant that gates the reset path. |
