@@ -36,12 +36,15 @@ WooCommerce uses `migrate_from_woo`. Easy Digital Downloads uses `migrate_from_e
 
 | Flag | What it does |
 |------|--------------|
-| `--all` | Run the complete pipeline: products → tax rates → coupons → orders → missing customers → recount, in order. Skips stages already completed and resumes interrupted ones. |
+| `--all` | Run the complete pipeline: products → taxonomies → tax rates → coupons → orders → missing customers → reviews → recount, in order. Skips stages already completed and resumes interrupted ones. |
 | `--products` | Migrate the WooCommerce catalog to FluentCart products. Also syncs categories, attributes, downloads, store settings (first page only), and wires up bundle relationships on the final page. |
+| `--taxonomies` | Move products' tags, brands, and other taxonomies into the FluentCart taxonomies set in the mapping. |
+| `--taxonomy_map` | Show the taxonomy mapping. Add `--set=<source:destination,...>` to change it, for example `--set=product_brand:product-brands`. |
 | `--tax_rates` | Migrate WooCommerce tax configuration and generate FluentCart tax rates. Skipped automatically if taxes are disabled in WooCommerce. |
 | `--coupons` | Migrate WooCommerce coupons to FluentCart coupons, with product and category restrictions remapped. |
 | `--payments` | Migrate orders, transactions, refunds, customers, and subscriptions. Processed in pages of 1,000 orders, with the last page persisted for resume. |
 | `--missing-customers` | Create FluentCart customers for registered `customer` / `subscriber` accounts that never placed an order. |
+| `--reviews` | Migrate product reviews with ratings, verified-purchase badges, replies, and Customer Reviews for WooCommerce photos, then rebuild each product's rating summary. |
 | `--recount` | Recalculate aggregates after migration: coupon usage, customer lifetime value and purchase counts, orphaned renewal transactions, subscription bill counts. |
 | `--stats` | Show pre-migration statistics for the WooCommerce store. No data is migrated. |
 | `--log` | Show the skip and failure report: totals, then one group per reason with a hint. Add `--verbose` to list every record, or `--export=<file.csv>` to save the full report as CSV. |

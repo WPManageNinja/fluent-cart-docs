@@ -38,6 +38,14 @@ A bidirectional ID map is created so re-running the migration updates rather tha
 
 Unlike some migrations, WooCommerce's `product_cat` taxonomy **does** transfer. The whole tree is synced into FluentCart's `product-categories` taxonomy parents-first, so hierarchy is preserved, and existing terms are reused by slug rather than duplicated. Name, slug, and description all come across, and each product is reassigned to its migrated categories.
 
+### Product tags, brands, and other taxonomies
+
+The **Product Taxonomies** step moves your other product taxonomies. You choose which WooCommerce taxonomy goes into which FluentCart taxonomy. Brands from `product_brand`, Perfect Brands, YITH Brands, and BeRocket Brands are paired with FluentCart's **Brands** automatically. A taxonomy you leave unmapped is not migrated.
+
+FluentCart has categories and brands, but no tags. To keep your tags, map `product_tag` to Categories or Brands, or register a tag taxonomy on FluentCart products before you run the step.
+
+In WP-CLI, `--taxonomy_map --set=product_tag:product-brands` sets a pair, and `--taxonomies` runs the step (included in `--all`).
+
 ### Product attributes and variations
 
 WooCommerce attributes are resolved into FluentCart's shared attribute library — attribute groups and their terms — and reused across products.
@@ -203,6 +211,14 @@ On the first page of the products step, WooCommerce store configuration is copie
 - Currency position (WooCommerce's left/right becomes FluentCart's before/after)
 - Decimal separator
 
+### Product reviews
+
+The **Product Reviews** step moves product reviews with their star rating, verified-purchase badge, and replies. Photos added with the Customer Reviews for WooCommerce plugin come across when they are in your media library; photos stored as remote links do not. Each product's rating summary is rebuilt after the import, so product cards show the right stars.
+
+If FluentCart allows only one reply per review, the other replies are not migrated, and the wizard tells you how many. Reviews added in WooCommerce after the step finished are imported on the next run, without duplicates.
+
+In WP-CLI, run it with `--reviews` (included in `--all`).
+
 ---
 
 ## What is NOT migrated
@@ -213,17 +229,9 @@ Honesty about boundaries matters more than a longer feature list. The following 
 
 WooCommerce shipping zones, shipping classes, flat-rate and table-rate configurations, and any shipping extension's rules are not migrated. Historical shipping amounts on past orders come across intact, but your live shipping setup needs recreating under **FluentCart → Settings → Shipping**. The two models differ enough that an automated mapping would quietly produce wrong rates at checkout.
 
-### Product tags and custom taxonomies
-
-Only `product_cat` transfers. The `product_tag` taxonomy and any custom product taxonomies do not.
-
 ### Product gallery images
 
 The featured image transfers. Additional gallery images are not migrated.
-
-### Product reviews and ratings
-
-WooCommerce stores reviews as WordPress comments on the product. They are not migrated, and average ratings and review counts are not carried over.
 
 ### Weight, dimensions, and shipping classes
 
@@ -330,8 +338,8 @@ All operations are live. There is no preview mode. To rehearse a migration safel
 | Product variations | ✅ | Attribute terms preserved |
 | Featured image | ✅ | |
 | Product gallery images | ❌ | |
-| Product tags / custom taxonomies | ❌ | |
-| Product reviews and ratings | ❌ | |
+| Product tags, brands, custom taxonomies | ✅ | Into the FluentCart taxonomy you map them to |
+| Product reviews and ratings | ✅ | With replies and Customer Reviews for WooCommerce photos |
 | Weight, dimensions, shipping classes | ❌ | Re-enter after migration |
 | Scheduled sale dates | ❌ | Sale price migrates; its end date does not |
 | Cross-sells, up-sells, purchase note, menu order | ❌ | |
